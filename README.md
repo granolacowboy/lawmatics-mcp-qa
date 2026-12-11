@@ -81,3 +81,7 @@ python generate_split_servers.py
 The generator reads the domain definitions and writes all four server files. To add an
 endpoint, edit `CRUD_DOMAINS` or `READ_ONLY_LIST` and assign it to a server through the
 `*_CRUD` / `*_READONLY` lists.
+
+## License
+
+MIT. See `LICENSE`.
