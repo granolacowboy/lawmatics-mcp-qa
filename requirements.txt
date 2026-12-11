@@ -1,0 +1,12 @@
+# Lawmatics MCP servers: pinned dependencies
+#
+# mcp[cli]: pin to the 1.x line. mcp 2.0 relocated the FastMCP import path
+# (mcp.server.fastmcp), which these servers import, so an unpinned ">=1.0.0"
+# resolves to 2.x today and breaks import. Validated against 1.27.0 and 1.29.0.
+mcp[cli]>=1.27,<2
+# pydantic: 2.x. The generator no longer emits `from __future__ import
+# annotations`, which under pydantic >=2.11 stringized the hints and left
+# FastMCP unable to resolve each tool's argument model (registered 0 tools).
+pydantic>=2.11,<3
+httpx>=0.27,<1
+python-dotenv>=1,<2

@@ -1,0 +1,44 @@
+{
+  "mcpServers": {
+    "lawmatics-core": {
+      "command": "python",
+      "args": ["/path/to/lawmatics-mcp-split/lawmatics_core.py"],
+      "env": {
+        "LAWMATICS_ACCESS_TOKEN": "${LAWMATICS_ACCESS_TOKEN}",
+        "LAWMATICS_REFRESH_TOKEN": "${LAWMATICS_REFRESH_TOKEN}",
+        "LAWMATICS_CLIENT_ID": "${LAWMATICS_CLIENT_ID}",
+        "LAWMATICS_CLIENT_SECRET": "${LAWMATICS_CLIENT_SECRET}"
+      }
+    },
+    "lawmatics-intake": {
+      "command": "python",
+      "args": ["/path/to/lawmatics-mcp-split/lawmatics_intake.py"],
+      "env": {
+        "LAWMATICS_ACCESS_TOKEN": "${LAWMATICS_ACCESS_TOKEN}",
+        "LAWMATICS_REFRESH_TOKEN": "${LAWMATICS_REFRESH_TOKEN}",
+        "LAWMATICS_CLIENT_ID": "${LAWMATICS_CLIENT_ID}",
+        "LAWMATICS_CLIENT_SECRET": "${LAWMATICS_CLIENT_SECRET}"
+      }
+    },
+    "lawmatics-marketing": {
+      "command": "python",
+      "args": ["/path/to/lawmatics-mcp-split/lawmatics_marketing.py"],
+      "env": {
+        "LAWMATICS_ACCESS_TOKEN": "${LAWMATICS_ACCESS_TOKEN}",
+        "LAWMATICS_REFRESH_TOKEN": "${LAWMATICS_REFRESH_TOKEN}",
+        "LAWMATICS_CLIENT_ID": "${LAWMATICS_CLIENT_ID}",
+        "LAWMATICS_CLIENT_SECRET": "${LAWMATICS_CLIENT_SECRET}"
+      }
+    },
+    "lawmatics-billing": {
+      "command": "python",
+      "args": ["/path/to/lawmatics-mcp-split/lawmatics_billing.py"],
+      "env": {
+        "LAWMATICS_ACCESS_TOKEN": "${LAWMATICS_ACCESS_TOKEN}",
+        "LAWMATICS_REFRESH_TOKEN": "${LAWMATICS_REFRESH_TOKEN}",
+        "LAWMATICS_CLIENT_ID": "${LAWMATICS_CLIENT_ID}",
+        "LAWMATICS_CLIENT_SECRET": "${LAWMATICS_CLIENT_SECRET}"
+      }
+    }
+  }
+}

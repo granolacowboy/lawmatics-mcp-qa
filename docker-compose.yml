@@ -1,0 +1,59 @@
+version: '3.8'
+
+# All 4 servers share the same .env file for Lawmatics OAuth credentials.
+# Each server gets its own port for streamable HTTP transport.
+# For a local MCP client (stdio), run the command directly instead of Docker.
+
+x-common: &common
+  build:
+    context: .
+    dockerfile: Dockerfile
+  env_file: .env
+  restart: unless-stopped
+  networks:
+    - lawmatics
+
+services:
+  lawmatics-core:
+    <<: *common
+    container_name: lawmatics-core
+    command: python lawmatics_core.py
+    environment:
+      LAWMATICS_MCP_TRANSPORT: streamable_http
+      LAWMATICS_MCP_PORT: "8101"
+    ports:
+      - "8101:8101"
+
+  lawmatics-intake:
+    <<: *common
+    container_name: lawmatics-intake
+    command: python lawmatics_intake.py
+    environment:
+      LAWMATICS_MCP_TRANSPORT: streamable_http
+      LAWMATICS_MCP_PORT: "8102"
+    ports:
+      - "8102:8102"
+
+  lawmatics-marketing:
+    <<: *common
+    container_name: lawmatics-marketing
+    command: python lawmatics_marketing.py
+    environment:
+      LAWMATICS_MCP_TRANSPORT: streamable_http
+      LAWMATICS_MCP_PORT: "8103"
+    ports:
+      - "8103:8103"
+
+  lawmatics-billing:
+    <<: *common
+    container_name: lawmatics-billing
+    command: python lawmatics_billing.py
+    environment:
+      LAWMATICS_MCP_TRANSPORT: streamable_http
+      LAWMATICS_MCP_PORT: "8104"
+    ports:
+      - "8104:8104"
+
+networks:
+  lawmatics:
+    driver: bridge
